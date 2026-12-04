@@ -362,6 +362,10 @@ def handle_other(message: types.Message) -> None:
 
 # Запуск бота
 
+@bot.message_handler(commands=["start"])
+def start(message: telebot.types.Message) -> None:
+    bot.send_message(message.chat.id,"Привет! Я помогу выбрать книгу, фильм или музыку.")
+
 if __name__ == "__main__":
     print("Бот запущен")
     bot.infinity_polling()
