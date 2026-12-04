@@ -5,172 +5,93 @@ from questions import questions
 from recommendations import (reading_data, random_recommendation, individual_recommendation)
 
 
-TOKEN = os.getenv("BOT_TOKEN")
+token = os.getenv("bot_token")
+if not token:
+    raise ValueError("Не задан токен")
+bot = telebot.TeleBot(token)
 
-if not TOKEN:
-    raise ValueError("Не задан токен Telegram-бота")
-
-bot = telebot.TeleBot(TOKEN)
-
-sessions = {}
-
-MIN_AGE = 16
-
-
-# Создание клавиатуры
 
 def make_keyboard(options: list[str]) -> types.ReplyKeyboardMarkup:
-
-    keyboard = types.ReplyKeyboardMarkup(
-        resize_keyboard=True,
-        row_width=2
-    )
-
+    keyboard = types.ReplyKeyboardMarkup(resize_keyboard=True)
     for option in options:
-        keyboard.add(types.KeyboardButton(option))
-
+        button = types.KeyboardButton(option)
+        keyboard.add(button)
     return keyboard
 
 
-# Запуск бота и проверка возраста
+sessions = {}
+
 
 @bot.message_handler(commands=["start"])
 def start(message: types.Message) -> None:
-
     chat_id = message.chat.id
-
-    sessions[chat_id] = {
-        "stage": "age",
-        "category": "",
-        "mode": "",
-        "question_index": 0,
-        "answers": {},
-        "shown": []
-    }
-
-    bot.send_message(
-        chat_id,
-        "Привет! Я помогу тебе подобрать книгу, "
-        "фильм или музыку под настроение.\n\n"
-        f"Бот предназначен для пользователей от {MIN_AGE} лет.\n"
-        f"Тебе уже исполнилось {MIN_AGE} лет?",
-        reply_markup=make_keyboard(["Да", "Нет"])
-    )
+    if chat_id in sessions:
+        if sessions[chat_id]["stage"] == "blocked":
+            bot.send_message( chat_id,
+                "Бот доступен только пользователям старше 16 лет.")
+            return
+    sessions[chat_id] = {"stage": "age", "category": "", "mode": "", "question_index": 0, "answers": {}, "shown": []}
+    bot.send_message(chat_id, 
+        "Привет! Я помогу вам подобрать книгу, фильм или музыку под настроение.\n\n"
+        "Бот предназначен для пользователей от 16 лет.\n Вам уже исполнилось 16 лет?",
+        reply_markup=make_keyboard(["Да", "Нет"]))
 
 
-# Обработка ответа на вопрос о возрасте
-
-def handle_age(message: types.Message) -> None:
-
+def handle_age(message: types.Message) -> Nonе
     chat_id = message.chat.id
-
     if message.text == "Да":
         choose_category(chat_id)
-
     elif message.text == "Нет":
-
         sessions[chat_id]["stage"] = "blocked"
-
-        bot.send_message(
-            chat_id,
-            f"Бот доступен только пользователям от {MIN_AGE} лет.",
-            reply_markup=types.ReplyKeyboardRemove()
-        )
-
+        bot.send_message(chat_id,
+            "Бот доступен только пользователям старше 16 лет.",
+            reply_markup=types.ReplyKeyboardRemove())
     else:
-        bot.send_message(
-            chat_id,
-            "Пожалуйста, выбери «Да» или «Нет»."
-        )
+        bot.send_message(chat_id,
+            "Пожалуйста, выбери «Да» или «Нет».")
 
-
-# Выбор категории
 
 def choose_category(chat_id: int) -> None:
-
     sessions[chat_id]["stage"] = "category"
+    bot.send_message(chat_id, "Выберите категорию", reply_markup=make_keyboard(["Книги", "Фильмы", "Музыка"]))
 
-    bot.send_message(
-        chat_id,
-        "Что ты хочешь подобрать?",
-        reply_markup=make_keyboard(
-            ["Книги", "Фильмы", "Музыка"]
-        )
-    )
-
-
-# Обработка выбранной категории
 
 def handle_category(message: types.Message) -> None:
-
     chat_id = message.chat.id
-    category = message.text
-
-    if category not in QUESTIONS:
-        bot.send_message(
-            chat_id,
-            "Пожалуйста, выбери категорию с помощью кнопок."
-        )
+    chosen_category = message.text
+    if chosen_category not in questions:
+        bot.send_message(chat_id, "Выберете, пожалуйста, категорию только с помощью кнопок")
         return
-
-    sessions[chat_id]["category"] = category
+    sessions[chat_id]["category"] = chosen_category
+    
     sessions[chat_id]["stage"] = "mode"
-    sessions[chat_id]["shown"] = []
+    bot.send_message(chat_id,
+        "Как хотите провести подбор рекомендаций?",
+        reply_markup=make_keyboard(["Случайная рекомендация","Персональная рекомендация (на основе короткого теста)"]))
 
-    bot.send_message(
-        chat_id,
-        "Как будем подбирать рекомендации?",
-        reply_markup=make_keyboard([
-            "Случайная рекомендация",
-            "Персональная рекомендация"
-        ])
-    )
-
-
-# Обработка выбранного режима
 
 def handle_mode(message: types.Message) -> None:
-
     chat_id = message.chat.id
     mode = message.text
-
     if mode == "Случайная рекомендация":
-
         sessions[chat_id]["mode"] = mode
         show_recommendations(chat_id)
-
     elif mode == "Персональная рекомендация":
-
         sessions[chat_id]["mode"] = mode
         sessions[chat_id]["stage"] = "survey"
         sessions[chat_id]["question_index"] = 0
         sessions[chat_id]["answers"] = {}
-
         ask_question(chat_id)
-
     else:
-        bot.send_message(
-            chat_id,
-            "Пожалуйста, выбери один из двух режимов."
-        )
+        bot.send_message(chat_id,"Выберите, пожалуйста, один из двух режимов")
 
-
-# Отправка очередного вопроса
 
 def ask_question(chat_id: int) -> None:
-
     session = sessions[chat_id]
-
     category = session["category"]
     index = session["question_index"]
-
-    question = QUESTIONS[category][index]
-
-    bot.send_message(
-        chat_id,
-        question["text"],
-        reply_markup=make_keyboard(question["options"])
-    )
+    question = questions[category][index]
+    bot.send_message(chat_id, question["text"], reply_markup=make_keyboard(question["options"]))
 
 
 # Обработка ответов на вопросы
