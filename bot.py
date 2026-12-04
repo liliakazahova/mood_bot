@@ -1,8 +1,8 @@
 import os
 import telebot
 from telebot import types
-from questions import QUESTIONS
-from recommendations import (load_data, random_recommendation, personal_recommendation)
+from questions import questions
+from recommendations import (reading_data, random_recommendation, individual_recommendation)
 
 
 TOKEN = os.getenv("BOT_TOKEN")
