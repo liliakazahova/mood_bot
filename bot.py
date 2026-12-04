@@ -366,3 +366,5 @@ if __name__ == "__main__":
     print("Бот запущен")
     bot.infinity_polling()
 
+$env:BOT_TOKEN = "9220032035:AAFKYdqcMW2umCpACwbb2HNq3Lxz70bkXII"
+python bot.py
