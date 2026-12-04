@@ -361,14 +361,27 @@ def handle_other(message: types.Message) -> None:
 
 
 # Запуск бота
+TOKEN = os.environ.get("BOT_TOKEN")
+
+if not TOKEN:
+    raise RuntimeError("Не задан токен бота")
+
+bot = telebot.TeleBot(TOKEN)
+
 
 @bot.message_handler(commands=["start"])
 def start(message: telebot.types.Message) -> None:
-    bot.send_message(message.chat.id,"Привет! Я помогу выбрать книгу, фильм или музыку.")
+    bot.send_message(
+        message.chat.id,
+        "Привет! Я помогу выбрать книгу, фильм или музыку."
+    )
+
+
+bot.infinity_polling()
 
 if __name__ == "__main__":
     print("Бот запущен")
     bot.infinity_polling()
 
-export BOT_TOKEN = "9220032035:AAFKYdqcMW2umCpACwbb2HNq3Lxz70bkXII"
-python3 bot.py
+$env:BOT_TOKEN = "9220032035:AAFKYdqcMW2umCpACwbb2HNq3Lxz70bkXII"
+python bot.py
