@@ -56,7 +56,7 @@ def choose_category(chat_id: int) -> None:
     bot.send_message(chat_id, "Выберите категорию", reply_markup=make_keyboard(["Книги", "Фильмы", "Музыка"]))
 
 
-def handle_category(message: types.Message) -> None:
+def category(message: types.Message) -> None:
     chat_id = message.chat.id
     chosen_category = message.text
     if chosen_category not in questions:
@@ -70,7 +70,7 @@ def handle_category(message: types.Message) -> None:
         reply_markup=make_keyboard(["Случайная рекомендация","Персональная рекомендация (на основе короткого теста)"]))
 
 
-def handle_mode(message: types.Message) -> None:
+def mode(message: types.Message) -> None:
     chat_id = message.chat.id
     mode = message.text
     if mode == "Случайная рекомендация":
@@ -94,7 +94,7 @@ def ask_question(chat_id: int) -> None:
     bot.send_message(chat_id, question["text"], reply_markup=make_keyboard(question["options"]))
 
 
-def handle_survey(message: types.Message) -> None:
+def answers(message: types.Message) -> None:
     chat_id = message.chat.id
     session = sessions[chat_id]
     category = session["category"]
