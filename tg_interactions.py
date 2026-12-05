@@ -78,7 +78,7 @@ def mode(message: types.Message) -> None:
         show_recommendations(chat_id)
     elif mode == "Персональная рекомендация":
         sessions[chat_id]["mode"] = mode
-        sessions[chat_id]["stage"] = "survey"
+        sessions[chat_id]["stage"] = "survey and making result"
         sessions[chat_id]["question_index"] = 0
         sessions[chat_id]["answers"] = {}
         ask_question(chat_id)
@@ -136,7 +136,7 @@ def show_recommendations(chat_id: int) -> None:
         result = random_recommendation(available_items)
     else:
         result = individual_recommendation(available_items, answers)
-    session["stage"] = "result"
+    session["stage"] = "sending result"
 
     if not result:
         bot.send_message(chat_id, "Подходящие произведения закончились.\n Пройдите, пожалуйста, опрос заново, чтобы получить новые рекомендации.",
@@ -163,82 +163,40 @@ def after_result(message: types.Message) -> None:
         bot.send_message(chat_id, "Выберите, пожалуйста, один из предложенных ответов.")
 
 
-# Основной обработчик сообщений
-
 @bot.message_handler(content_types=["text"])
 def handle_message(message: types.Message) -> None:
-
     chat_id = message.chat.id
-
+    
     if chat_id not in sessions:
         start(message)
         return
 
-    stage = sessions[chat_id]["stage"]
-
     if message.text == "Начать заново":
         start(message)
         return
-
+        
+    stage = sessions[chat_id]["stage"]
     if stage == "age":
-        handle_age(message)
-
-    elif stage == "blocked":
-        bot.send_message(
-            chat_id,
-            f"Бот доступен только пользователям от {MIN_AGE} лет."
-        )
-
+        age(message)
     elif stage == "category":
-        handle_category(message)
-
+        category(message)
     elif stage == "mode":
-        handle_mode(message)
-
-    elif stage == "survey":
-        handle_survey(message)
-
-    elif stage == "result":
-        handle_result(message)
-
-
-# Обработка фотографий, стикеров и других сообщений
-
-@bot.message_handler(content_types=[
-    "photo", "video", "audio", "voice",
-    "sticker", "document", "animation",
-    "contact", "location", "video_note"
-])
-def handle_other(message: types.Message) -> None:
-
-    bot.send_message(
-        message.chat.id,
-        "Пожалуйста, используй текстовые сообщения или кнопки."
-    )
+        mode(message)
+    elif stage == "survey and making result":
+        survey(message)
+    elif stage == "sending result":
+        after_result(message)
+    elif stage == "blocked":
+        bot.send_message(chat_id, "Бот доступен только пользователям старше 16 лет")
 
 
-# Запуск бота
-TOKEN = os.environ.get("BOT_TOKEN")
-
-if not TOKEN:
-    raise RuntimeError("Не задан токен бота")
-
-bot = telebot.TeleBot(TOKEN)
+@bot.message_handler(content_types=["photo", "video", "audio", "voice", "sticker", "document", "animation","contact", "location", "video_note"])
+def handle_wrong_types(message: types.Message) -> None:
+    chat_id = message.chat.id
+    bot.send_message(chat.id, "Используйте, пожалуйста, кнопки")
 
 
-@bot.message_handler(commands=["start"])
-def start(message: telebot.types.Message) -> None:
-    bot.send_message(
-        message.chat.id,
-        "Привет! Я помогу выбрать книгу, фильм или музыку."
-    )
-
-
-bot.infinity_polling()
 
 if __name__ == "__main__":
     print("Бот запущен")
     bot.infinity_polling()
-
-$env:BOT_TOKEN = "9220032035:AAFKYdqcMW2umCpACwbb2HNq3Lxz70bkXII"
-python bot.py
