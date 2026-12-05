@@ -48,7 +48,7 @@ def handle_age(message: types.Message) -> Nonе
             reply_markup=types.ReplyKeyboardRemove())
     else:
         bot.send_message(chat_id,
-            "Пожалуйста, выбери «Да» или «Нет».")
+            "Выберите, пожалуйста, «Да» или «Нет».")
 
 
 def choose_category(chat_id: int) -> None:
@@ -94,23 +94,14 @@ def ask_question(chat_id: int) -> None:
     bot.send_message(chat_id, question["text"], reply_markup=make_keyboard(question["options"]))
 
 
-# Обработка ответов на вопросы
-
 def handle_survey(message: types.Message) -> None:
-
     chat_id = message.chat.id
     session = sessions[chat_id]
-
     category = session["category"]
     index = session["question_index"]
-
-    question = QUESTIONS[category][index]
-
+    question = questions[category][index]
     if message.text not in question["options"]:
-        bot.send_message(
-            chat_id,
-            "Пожалуйста, выбери один из предложенных вариантов."
-        )
+        bot.send_message(chat_id, "Выберите, пожалуйста, один из предложенных вариантов.")
         return
 
     field = question["field"]
