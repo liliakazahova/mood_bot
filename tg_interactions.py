@@ -118,43 +118,27 @@ def show_recommendations(chat_id: int) -> None:
     category = session["category"]
     mode = session["mode"]
     answers = session["answers"]
+    
     try:
         read_data = reading_data(category)
-
     except (OSError, ValueError) as error:
-
         print("Ошибка загрузки данных:", error)
-
         session["stage"] = "result"
-
-        bot.send_message(
-            chat_id,
-            "Не удалось загрузить базу произведений. "
-            "Попробуй позже.",
-            reply_markup=make_keyboard(["Начать заново"])
-        )
-
+        bot.send_message(chat_id, "Не удалось загрузить базу произведений. Попробуйте позже.", reply_markup=make_keyboard(["Начать заново"]))
         return
 
     available_items = []
-
-    for item in items:
+    for item in read_data:
         if item not in session["shown"]:
             available_items.append(item)
 
     if mode == "Случайная рекомендация":
-        result = random_recommendations(available_items)
-
+        result = random_recommendation(available_items)
     else:
-        result = personal_recommendations(
-            available_items,
-            preferences
-        )
-
+        result = individual_recommendation(available_items, answers)
     session["stage"] = "result"
 
     if not result:
-
         bot.send_message(
             chat_id,
             "Больше подходящих произведений не найдено. "
