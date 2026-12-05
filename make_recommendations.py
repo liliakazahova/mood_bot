@@ -12,9 +12,9 @@ def random_recommendation(read_data: list[dict[str, str]]) -> list[dict[str, str
 
 
 weights = {"mood": 3, "genre": 2, "feature": 1}
-def calculate_score(item: dict[str, str], preferences: dict[str, str]) -> int:
+def calculate_score(item: dict[str, str], answers: dict[str, str]) -> int:
     score = 0
-    for parameter, answer in preferences.items():
+    for parameter, answer in answers.items():
         if answer == "Неважно":
             continue
         if item[parameter] == answer:
@@ -22,15 +22,16 @@ def calculate_score(item: dict[str, str], preferences: dict[str, str]) -> int:
     return score
 
 
-def individual_recommendation(read_data: list[dict[str, str]], preferences: dict[str, str]) -> list[dict[str, str]]:
+def individual_recommendation(read_data: list[dict[str, str]], answers: dict[str, str]) -> list[dict[str, str]]:
 
     if all(answer == "Неважно" for answer in preferences.values()):
         return random_recommendation(items, count)
 
     scored_items = []
     for item in read_data:
-        score = calculate_score(item, preferences)
-        scored_items.append((score, item))
+        score = calculate_score(item, answers)
+        if score > 0:
+            scored_items.append((score, item))
         scored_items.sort(key=lambda x: -x[0])
 
     return [item for score, item in scored_items[:3]]
