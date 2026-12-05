@@ -5,7 +5,7 @@ from questions import questions
 from recommendations import (reading_data, random_recommendation, individual_recommendation)
 
 
-token = os.getenv("bot_token")
+token = os.getenv("BOT_TOKEN")
 if not token:
     raise ValueError("Не задан токен")
 bot = telebot.TeleBot(token)
