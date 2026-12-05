@@ -104,29 +104,22 @@ def answers(message: types.Message) -> None:
         bot.send_message(chat_id, "Выберите, пожалуйста, один из предложенных вариантов.")
         return
     parameter = question["parameter"]
-
-    session["answers"][field] = message.text
+    session["answers"][parameter] = message.text
+    
     session["question_index"] += 1
-
-    if session["question_index"] < :
+    if session["question_index"] < 3:
         ask_question(chat_id)
-
     else:
         show_recommendations(chat_id)
 
 
-# Получение и отправка рекомендаций
-
 def show_recommendations(chat_id: int) -> None:
-
     session = sessions[chat_id]
-
     category = session["category"]
     mode = session["mode"]
-    preferences = session["answers"]
-
+    answers = session["answers"]
     try:
-        items = load_data(category)
+        read_data = reading_data(category)
 
     except (OSError, ValueError) as error:
 
