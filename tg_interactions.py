@@ -139,26 +139,17 @@ def show_recommendations(chat_id: int) -> None:
     session["stage"] = "result"
 
     if not result:
-        bot.send_message(
-            chat_id,
-            "Больше подходящих произведений не найдено. "
-            "Попробуй изменить предпочтения.",
-            reply_markup=make_keyboard(["Начать заново"])
-        )
-
+        bot.send_message(chat_id, "Подходящие произведения закончились.\n Пройдите, пожалуйста, опрос заново, чтобы получить новые рекомендации.",
+            reply_markup=make_keyboard(["Начать заново"]))
         return
 
-    text = "Вот мои рекомендации:\n\n"
-
+    text_result = "Рекомендованные произведения:\n\n"
     for number, item in enumerate(result, start=1):
-
-        text += (
-            f"{number}. {item['title']}\n"
-            f"Автор / исполнитель: {item['author']}\n"
-            f"Жанр: {item['genre']}\n"
-            f"Настроение: {item['mood']}\n"
-            f"Характеристика: {item['feature']}\n\n"
-        )
+        text_result += (f"{number}. {item["title"]}\n"
+            f"Автор / исполнитель: {item["author"]}\n"
+            f"Жанр: {item["genre"]}\n"
+            f"Настроение: {item["mood"]}\n"
+            f"Характеристика: {item["feature"]}\n\n")
 
         session["shown"].append(item)
 
