@@ -103,13 +103,12 @@ def handle_survey(message: types.Message) -> None:
     if message.text not in question["options"]:
         bot.send_message(chat_id, "Выберите, пожалуйста, один из предложенных вариантов.")
         return
-
-    field = question["field"]
+    parameter = question["parameter"]
 
     session["answers"][field] = message.text
     session["question_index"] += 1
 
-    if session["question_index"] < len(QUESTIONS[category]):
+    if session["question_index"] < :
         ask_question(chat_id)
 
     else:
