@@ -145,38 +145,22 @@ def show_recommendations(chat_id: int) -> None:
 
     text_result = "Рекомендованные произведения:\n\n"
     for number, item in enumerate(result, start=1):
-        text_result += (f"{number}. {item["title"]}\n"
-            f"Автор / исполнитель: {item["author"]}\n"
-            f"Жанр: {item["genre"]}\n"
-            f"Настроение: {item["mood"]}\n"
-            f"Характеристика: {item["feature"]}\n\n")
-
+        text_result += (f"{number}. {item['title']}\n"
+            f"Автор / исполнитель: {item['author']}\n"
+            f"Жанр: {item['genre']}\n"
+            f"Настроение: {item['mood']}\n"
+            f"Характеристика: {item['feature']}\n
+            f"Краткое описание: {item['description']}\n\n")
         session["shown"].append(item)
-
-    bot.send_message(
-        chat_id,
-        text,
-        reply_markup=make_keyboard([
-            "Ещё рекомендации",
-            "Начать заново"
-        ])
-    )
+    bot.send_message(chat_id, text, reply_markup=make_keyboard(["Ещё рекомендации","Начать заново"]))
 
 
-# Действия после получения рекомендаций
-
-def handle_result(message: types.Message) -> None:
-
+def after_result(message: types.Message) -> None:
     chat_id = message.chat.id
-
     if message.text == "Ещё рекомендации":
         show_recommendations(chat_id)
-
     else:
-        bot.send_message(
-            chat_id,
-            "Пожалуйста, воспользуйся кнопками."
-        )
+        bot.send_message(chat_id, "Выберите, пожалуйста, один из предложенных ответов.")
 
 
 # Основной обработчик сообщений
