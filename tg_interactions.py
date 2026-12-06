@@ -33,7 +33,7 @@ def start(message: types.Message) -> None:
     sessions[chat_id] = {"stage": "age", "category": "", "mode": "", "question_index": 0, "answers": {}, "shown": []}
     bot.send_message(chat_id, 
         "Привет! Я помогу вам подобрать книгу, фильм или музыку под настроение.\n\n"
-        "Бот предназначен для пользователей старше 16 лет.\n Вам уже исполнилось 16 лет?",
+        "Бот предназначен для пользователей старше 16 лет.\nВам уже исполнилось 16 лет?",
         reply_markup=make_keyboard(["Да", "Нет"]))
 
 
@@ -67,7 +67,7 @@ def category(message: types.Message) -> None:
     sessions[chat_id]["stage"] = "mode"
     bot.send_message(chat_id,
         "Как хотите провести подбор рекомендаций?",
-        reply_markup=make_keyboard(["Случайная рекомендация","Персональная рекомендация (на основе короткого теста)"]))
+        reply_markup=make_keyboard(["Случайная рекомендация","Персональная рекомендация\n(на основе короткого теста)"]))
 
 
 def mode(message: types.Message) -> None:
@@ -76,7 +76,7 @@ def mode(message: types.Message) -> None:
     if mode == "Случайная рекомендация":
         sessions[chat_id]["mode"] = mode
         show_recommendations(chat_id)
-    elif mode == "Персональная рекомендация (на основе короткого теста)":
+    elif mode == "Персональная рекомендация\n(на основе короткого теста)":
         sessions[chat_id]["mode"] = mode
         sessions[chat_id]["stage"] = "survey and making result"
         sessions[chat_id]["question_index"] = 0
@@ -139,7 +139,7 @@ def show_recommendations(chat_id: int) -> None:
     session["stage"] = "sending result"
 
     if not result:
-        bot.send_message(chat_id, "Подходящие произведения закончились.\n Пройдите, пожалуйста, опрос заново, чтобы получить новые рекомендации.",
+        bot.send_message(chat_id, "Подходящие произведения закончились.\nПройдите, пожалуйста, опрос заново, чтобы получить новые рекомендации.",
             reply_markup=make_keyboard(["Начать заново"]))
         return
 
