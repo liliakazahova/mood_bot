@@ -33,11 +33,11 @@ def start(message: types.Message) -> None:
     sessions[chat_id] = {"stage": "age", "category": "", "mode": "", "question_index": 0, "answers": {}, "shown": []}
     bot.send_message(chat_id, 
         "Привет! Я помогу вам подобрать книгу, фильм или музыку под настроение.\n\n"
-        "Бот предназначен для пользователей от 16 лет.\n Вам уже исполнилось 16 лет?",
+        "Бот предназначен для пользователей старше 16 лет.\n Вам уже исполнилось 16 лет?",
         reply_markup=make_keyboard(["Да", "Нет"]))
 
 
-def handle_age(message: types.Message) -> Nonе:
+def age(message: types.Message) -> Nonе:
     chat_id = message.chat.id
     if message.text == "Да":
         choose_category(chat_id)
@@ -53,7 +53,7 @@ def handle_age(message: types.Message) -> Nonе:
 
 def choose_category(chat_id: int) -> None:
     sessions[chat_id]["stage"] = "category"
-    bot.send_message(chat_id, "Выберите категорию", reply_markup=make_keyboard(["Книги", "Фильмы", "Музыка"]))
+    bot.send_message(chat_id, "Выберите категорию", reply_markup=make_keyboard(["Книги", "Сериалы", "Музыка"]))
 
 
 def category(message: types.Message) -> None:
@@ -76,7 +76,7 @@ def mode(message: types.Message) -> None:
     if mode == "Случайная рекомендация":
         sessions[chat_id]["mode"] = mode
         show_recommendations(chat_id)
-    elif mode == "Персональная рекомендация":
+    elif mode == "Персональная рекомендация (на основе короткого теста)":
         sessions[chat_id]["mode"] = mode
         sessions[chat_id]["stage"] = "survey and making result"
         sessions[chat_id]["question_index"] = 0
@@ -152,7 +152,7 @@ def show_recommendations(chat_id: int) -> None:
             f"Характеристика: {item['feature']}\n"
             f"Краткое описание: {item['description']}\n\n")
         session["shown"].append(item)
-    bot.send_message(chat_id, text, reply_markup=make_keyboard(["Ещё рекомендации","Начать заново"]))
+    bot.send_message(chat_id, text_result, reply_markup=make_keyboard(["Ещё рекомендации","Начать заново"]))
 
 
 def after_result(message: types.Message) -> None:
@@ -183,7 +183,7 @@ def handle_message(message: types.Message) -> None:
     elif stage == "mode":
         mode(message)
     elif stage == "survey and making result":
-        survey(message)
+        answers(message)
     elif stage == "sending result":
         after_result(message)
     elif stage == "blocked":

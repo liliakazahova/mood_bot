@@ -24,8 +24,8 @@ def calculate_score(item: dict[str, str], answers: dict[str, str]) -> int:
 
 def individual_recommendation(read_data: list[dict[str, str]], answers: dict[str, str]) -> list[dict[str, str]]:
 
-    if all(answer == "Неважно" for answer in preferences.values()):
-        return random_recommendation(items, count)
+    if all(answer == "Неважно" for answer in answers.values()):
+        return random_recommendation(read_data, 3)
 
     scored_items = []
     for item in read_data:
