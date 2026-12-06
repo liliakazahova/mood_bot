@@ -2,7 +2,7 @@ import os
 import telebot
 from telebot import types
 from questions import questions
-from recommendations import (reading_data, random_recommendation, individual_recommendation)
+from make_recommendations import (reading_data, random_recommendation, individual_recommendation)
 
 
 token = os.getenv("BOT_TOKEN")
@@ -37,7 +37,7 @@ def start(message: types.Message) -> None:
         reply_markup=make_keyboard(["Да", "Нет"]))
 
 
-def handle_age(message: types.Message) -> Nonе
+def handle_age(message: types.Message) -> Nonе:
     chat_id = message.chat.id
     if message.text == "Да":
         choose_category(chat_id)
@@ -149,7 +149,7 @@ def show_recommendations(chat_id: int) -> None:
             f"Автор / исполнитель: {item['author']}\n"
             f"Жанр: {item['genre']}\n"
             f"Настроение: {item['mood']}\n"
-            f"Характеристика: {item['feature']}\n
+            f"Характеристика: {item['feature']}\n"
             f"Краткое описание: {item['description']}\n\n")
         session["shown"].append(item)
     bot.send_message(chat_id, text, reply_markup=make_keyboard(["Ещё рекомендации","Начать заново"]))
