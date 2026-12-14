@@ -26,7 +26,6 @@ result_options = ["Ещё рекомендации", "Оценить реком�
 
 @bot.message_handler(commands=["start"])
 def start(message: types.Message) -> None:
-    print(message.chat.id)
     chat_id = message.chat.id
     if chat_id in sessions:
         if sessions[chat_id]["stage"] == "blocked":
