@@ -6,17 +6,17 @@ def save_feedback(chosen_category: str, mode: str, result: list[dict[str, str]],
     
     feedback_writer = csv.writer(feedback_file)
     
-    row = [chosen_category, mode]
+    row = [chosen_category, mode.replace("\n", " ")]
     
     for item, rating in zip(result, ratings):
       row.extend([item["title"], item["author"],rating])
 
-      for i in range(3 - len(result)):
+    for i in range(3 - len(result)):
             row.extend(["", "", ""])
 
-      row.append(comment)
+    row.append(comment)
 
-      feedback_writer.writerow(row)
+    feedback_writer.writerow(row)
 def count_negative_feedback(chosen_category: str, title: str, author: str) -> int:
 
     count = 0
