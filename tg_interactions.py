@@ -11,6 +11,12 @@ if not token:
     raise ValueError("Не задан токен")
 bot = telebot.TeleBot(token, threaded=False)
 
+admin_id = os.getenv("ADMIN_ID")
+if not admin_id:
+    raise ValueError("Не задан ID администратора")
+
+admin_id = int(admin_id)
+
 
 def make_keyboard(options: list[str]) -> types.ReplyKeyboardMarkup:
     keyboard = types.ReplyKeyboardMarkup(resize_keyboard=True)
@@ -246,7 +252,13 @@ def handle_comment(message: types.Message) -> None:
             try:
                 count = count_negative_feedback(session["category"], item["title"], item["author"])
                 if count == 4:
-                    print(f"ВНИМАНИЕ: {session['category']} — {item['title']} — {item['author']}: {count} негативных оценок", flush=True)
+                    bot.send_message(admin_id,
+        f"⚠️ Получено 4 негативные оценки!\n\n"
+        f"Категория: {session['category']}\n"
+        f"Название: {item['title']}\n"
+        f"Автор / исполнитель: {item['author']}\n"
+        f"Количество негативных оценок: {count}\n\n"
+        "Рекомендуем пересмотреть наличие произведения в базе.")
             except (OSError, ValueError, KeyError) as error:
                 print("Ошибка подсчёта негативных оценок:", error)
     bot.send_message(chat_id, "Спасибо! Ваш отзыв отправлен на проверку.",
