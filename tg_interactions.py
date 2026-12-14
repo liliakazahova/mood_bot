@@ -3,12 +3,13 @@ import telebot
 from telebot import types
 from questions import questions
 from make_recommendations import (reading_data, random_recommendation, individual_recommendation)
+from feedback import save_feedback, count_negative_feedback
 
 
 token = os.getenv("BOT_TOKEN")
 if not token:
     raise ValueError("Не задан токен")
-bot = telebot.TeleBot(token)
+bot = telebot.TeleBot(token, threaded=False)
 
 
 def make_keyboard(options: list[str]) -> types.ReplyKeyboardMarkup:
@@ -20,6 +21,7 @@ def make_keyboard(options: list[str]) -> types.ReplyKeyboardMarkup:
 
 
 sessions = {}
+result_options = ["Ещё рекомендации", "Оценить рекомендации", "Начать заново"]
 
 
 @bot.message_handler(commands=["start"])
@@ -30,7 +32,8 @@ def start(message: types.Message) -> None:
             bot.send_message( chat_id,
                 "Бот доступен только пользователям старше 16 лет.")
             return
-    sessions[chat_id] = {"stage": "age", "category": "", "mode": "", "question_index": 0, "answers": {}, "shown": []}
+    sessions[chat_id] = {"stage": "age", "category": "", "mode": "", "question_index": 0, "answers": {}, "shown": [], "last_result": [],
+"ratings": [], "rating_index": 0, "feedback_completed": False}
     bot.send_message(chat_id, 
         "Привет! Я помогу вам подобрать книгу, фильм или музыку под настроение.\n\n"
         "Бот предназначен для пользователей старше 16 лет.\nВам уже исполнилось 16 лет?",
@@ -152,6 +155,12 @@ def show_recommendations(chat_id: int) -> None:
             f"Характеристика: {item['feature']}\n"
             f"Краткое описание: {item['description']}\n\n")
         session["shown"].append(item)
+        
+    session["last_result"] = result
+    session["ratings"] = []
+    session["rating_index"] = 0
+    session["feedback_completed"] = False
+    
     bot.send_message(chat_id, text_result, reply_markup=make_keyboard(["Ещё рекомендации","Начать заново"]))
 
 
