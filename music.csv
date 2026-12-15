@@ -1,16 +1,16 @@
 title,author,genre,mood,feature,description
-Sgt. Pepper's Lonely Hearts Club Band,The Beatles,Рок,Весёлое,Иностранный,Знаковый альбом британского рока
-Оранжевое настроение,Чайф,Рок,Весёлое,Русский,Лёгкий позитивный рок
-Surfing with the Alien,Joe Satriani,Рок,Весёлое,Без слов,Энергичная инструментальная гитарная музыка
-Arrival,ABBA,Поп,Весёлое,Иностранный,Яркая танцевальная поп музыка
-Маньяки,Дискотека Авария,Поп,Весёлое,Русский,Зажигательные танцевальные хиты
-Whipped Cream and Other Delights,Herb Alpert,Поп,Весёлое,Без слов,Лёгкая солнечная инструментальная музыка
-Strauss Gala,Andre Rieu,Классика,Весёлое,Иностранный,Праздничная классическая музыка
-Лучшие песни,Муслим Магомаев,Классика,Весёлое,Русский,Яркий оперный вокал
-The Four Seasons,Antonio Vivaldi,Классика,Весёлое,Без слов,Жизнерадостные скрипичные концерты
-Elephunk,The Black Eyed Peas,Рэп,Весёлое,Иностранный,Танцевальный позитивный хип хоп
-Громче воды выше травы,Каста,Рэп,Весёлое,Русский,Ироничный энергичный рэп
-Donuts,J Dilla,Рэп,Весёлое,Без слов,Экспрессивные инструментальные биты
+Sgt. Pepper's Lonely Hearts Club Band,The Beatles,Рок,Весёлое,Иностранный,Знаковый альбом британского рока,https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSJNtcuy3s72LoPTq9canahOrOHKTSkLfsRZI5D4WdaGg&s=10
+Оранжевое настроение,Чайф,Рок,Весёлое,Русский,Лёгкий позитивный рок,https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTw5iCv2bNguHXq7_OAzPhiOEeiSU__84u6TogB3luR6A&s=10
+Surfing with the Alien,Joe Satriani,Рок,Весёлое,Без слов,Энергичная инструментальная гитарная музыка,https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRJO9fnb5MpR1Fi53vyzP7y8jiPf5XjP7fJD8j1rF6Qgg&s=10
+Arrival,ABBA,Поп,Весёлое,Иностранный,Яркая танцевальная поп музыка,https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTWJZzj4WfWnjrRRbkbv9UDePuxKFhFfAvJ5HJg6zUXEQ&s=10
+Маньяки,Дискотека Авария,Поп,Весёлое,Русский,Зажигательные танцевальные хиты,https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRlLYhYcl_I5wsTybx5QCECxgVWgjw9XTJrdkaCxboTgA&s=10
+Whipped Cream and Other Delights,Herb Alpert,Поп,Весёлое,Без слов,Лёгкая солнечная инструментальная музыка,https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQMMeeUU-7xfmRMP1_TDQRnjjDzGD6z2iKc0MT1FH3mng&s=10
+Strauss Gala,Andre Rieu,Классика,Весёлое,Иностранный,Праздничная классическая музыка,https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ5McPKJPoomrPbmA3n_waH1jVVB2zeYDb-GosZlVzLKg&s=10
+Лучшие песни,Муслим Магомаев,Классика,Весёлое,Русский,Яркий оперный вокал,https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQQ9caFZVlcsMQ77QKfG_yjR4uSM66omZg8lDWLfNmhHg&s=10
+The Four Seasons,Antonio Vivaldi,Классика,Весёлое,Без слов,Жизнерадостные скрипичные концерты,https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRFK6MIjl7YT1V5Hylb06tozS5thrcxYVVybq4D5XmG3A&s=10
+Elephunk,The Black Eyed Peas,Рэп,Весёлое,Иностранный,Танцевальный позитивный хип хоп,https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTYSMMAS9fHqEbJtPPLnS-fUE9qVTer2GVNTpchqGIziQ&s=10
+Громче воды выше травы,Каста,Рэп,Весёлое,Русский,Ироничный энергичный рэп,https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTHOSHLC-Tu05LpRt14aQSETTstrx-jqYSRllGUl86w_Q&s=10
+Donuts,J Dilla,Рэп,Весёлое,Без слов,Экспрессивные инструментальные биты,https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTLncgaIe0bdIvUfGbmJIR6UARulJfP5Ns9alDjHC6VvA&s=10
 In Utero,Nirvana,Рок,Грустное,Иностранный,Мрачный альтернативный рок
 Звезда по имени Солнце,Кино,Рок,Грустное,Русский,Меланхоличный русский рок
 The Earth Is Not a Cold Dead Place,Explosions in the Sky,Рок,Грустное,Без слов,Эмоциональный инструментальный построк
