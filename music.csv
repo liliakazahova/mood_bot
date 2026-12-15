@@ -1,4 +1,4 @@
-title,author,genre,mood,feature,description
+title,author,genre,mood,feature,description,cover_url
 Sgt. Pepper's Lonely Hearts Club Band,The Beatles,Рок,Весёлое,Иностранный,Знаковый альбом британского рока,https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSJNtcuy3s72LoPTq9canahOrOHKTSkLfsRZI5D4WdaGg&s=10
 Оранжевое настроение,Чайф,Рок,Весёлое,Русский,Лёгкий позитивный рок,https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTw5iCv2bNguHXq7_OAzPhiOEeiSU__84u6TogB3luR6A&s=10
 Surfing with the Alien,Joe Satriani,Рок,Весёлое,Без слов,Энергичная инструментальная гитарная музыка,https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRJO9fnb5MpR1Fi53vyzP7y8jiPf5XjP7fJD8j1rF6Qgg&s=10
@@ -11,51 +11,51 @@ The Four Seasons,Antonio Vivaldi,Классика,Весёлое,Без слов
 Elephunk,The Black Eyed Peas,Рэп,Весёлое,Иностранный,Танцевальный позитивный хип хоп,https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTYSMMAS9fHqEbJtPPLnS-fUE9qVTer2GVNTpchqGIziQ&s=10
 Громче воды выше травы,Каста,Рэп,Весёлое,Русский,Ироничный энергичный рэп,https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTHOSHLC-Tu05LpRt14aQSETTstrx-jqYSRllGUl86w_Q&s=10
 Donuts,J Dilla,Рэп,Весёлое,Без слов,Экспрессивные инструментальные биты,https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTLncgaIe0bdIvUfGbmJIR6UARulJfP5Ns9alDjHC6VvA&s=10
-In Utero,Nirvana,Рок,Грустное,Иностранный,Мрачный альтернативный рок
-Звезда по имени Солнце,Кино,Рок,Грустное,Русский,Меланхоличный русский рок
-The Earth Is Not a Cold Dead Place,Explosions in the Sky,Рок,Грустное,Без слов,Эмоциональный инструментальный построк
-21,Adele,Поп,Грустное,Иностранный,Пронзительные песни о расставании
-Зеркало души,Алла Пугачёва,Поп,Грустное,Русский,Лиричная советская эстрада
-In My Time,Yanni,Поп,Грустное,Без слов,Меланхоличная инструментальная музыка
-La Vie en Rose,Edith Piaf,Классика,Грустное,Иностранный,Трогательные французские песни
-Белая черемуха,Анна Герман,Классика,Грустное,Русский,Нежный проникновенный вокал
-Nocturnes,Frédéric Chopin,Классика,Грустное,Без слов,Меланхоличные фортепианные произведения
-good kid m A A d city,Kendrick Lamar,Рэп,Грустное,Иностранный,Драматичная история взросления
-Баста 1,Баста,Рэп,Грустное,Русский,Меланхоличный жизненный рэп
-Modal Soul,Nujabes,Рэп,Грустное,Без слов,Мягкий атмосферный хип хоп
-Rumours,Fleetwood Mac,Рок,Романтичное,Иностранный,Романтика и сложные отношения
-Декаданс,Агата Кристи,Рок,Романтичное,Русский,Мрачная романтика русского рока
-Passion and Warfare,Steve Vai,Рок,Романтичное,Без слов,Эмоциональная виртуозная гитара
-In the Wee Small Hours,Frank Sinatra,Поп,Романтичное,Иностранный,Классические песни о любви
-Сэра,Валерий Меладзе,Поп,Романтичное,Русский,Романтичная эстрадная музыка
-Romance,Richard Clayderman,Поп,Романтичное,Без слов,Нежные фортепианные мелодии
-Romanza,Andrea Bocelli,Классика,Романтичное,Иностранный,Лирический оперный вокал
-Арии и романсы,Муслим Магомаев,Классика,Романтичное,Русский,Выразительные классические романсы
-Swan Lake,Pyotr Ilyich Tchaikovsky,Классика,Романтичное,Без слов,Волшебная балетная музыка
-Take Care,Drake,Рэп,Романтичное,Иностранный,Мелодичный рэп о любви
-Баста 3,Баста,Рэп,Романтичное,Русский,Лиричные песни о чувствах
-The Shining Instrumentals,J Dilla,Рэп,Романтичное,Без слов,Мелодичные инструментальные биты с элементами соула
-Master of Puppets,Metallica,Рок,Напряжённое,Иностранный,Мощный напряжённый метал
-Герой асфальта,Ария,Рок,Напряжённое,Русский,Драматичный тяжёлый рок
-Lift Your Skinny Fists Like Antennas to Heaven,Godspeed You Black Emperor,Рок,Напряжённое,Без слов,Масштабный тревожный построк
-The Fame Monster,Lady Gaga,Поп,Напряжённое,Иностранный,Драматичный электронный поп
-На струнах дождя,Григорий Лепс,Поп,Напряжённое,Русский,Эмоциональный вокал и драматизм
-Equinoxe,Jean Michel Jarre,Поп,Напряжённое,Без слов,Атмосферная электронная музыка
-Requiem,Guiseppe Verdi,Классика,Напряжённое,Иностранный,Масштабная драматическая музыка
-Русские романсы,Дмитрий Хворостовский,Классика,Напряжённое,Русский,Мощный оперный вокал
-The Rite of Spring,Igor Stravinsky,Классика,Напряжённое,Без слов,Резкая ритмичная оркестровка
-The Marshall Mathers LP,Eminem,Рэп,Напряжённое,Иностранный,Агрессивный психологический рэп
-Что нам делать в Греции,Каста,Рэп,Напряжённое,Русский,Социальный напряжённый рэп
-Endtroducing,DJ Shadow,Рэп,Напряжённое,Без слов,Мрачные экспериментальные биты
-The Dark Side of the Moon,Pink Floyd,Рок,Задумчивое,Иностранный,Философский психоделический рок
-Коллекционер оружия,Сплин,Рок,Задумчивое,Русский,Значимый альбом для русского рока
-Tubular Bells,Mike Oldfield,Рок,Задумчивое,Без слов,Многослойная инструментальная композиция
-Hunky Dory,David Bowie,Поп,Задумчивое,Иностранный,Философская авторская поп музыка
-Босоногий мальчик,Леонид Агутин,Поп,Задумчивое,Русский,Мелодичная лирическая эстрада
-Ambient 1 Music for Airports,Brian Eno,Поп,Задумчивое,Без слов,Спокойная атмосферная электроника
-September of My Years,Frank Sinatra,Классика,Задумчивое,Иностранный,Размышления о прожитой жизни
-Русские песни,Сергей Лемешев,Классика,Задумчивое,Русский,Традиционный лирический вокал
-Goldberg Variations,Johann Sebastian Bach,Классика,Задумчивое,Без слов,Глубокая фортепианная музыка
-Illmatic,Nas,Рэп,Задумчивое,Иностранный,Философские уличные истории
-Жизнь и свобода,Многоточие,Рэп,Задумчивое,Русский,Размышления о жизни
-Shades of Blue,Madlib,Рэп,Задумчивое,Без слов,Джазовые инструментальные биты
+In Utero,Nirvana,Рок,Грустное,Иностранный,Мрачный альтернативный рок,https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTUHpTYuO-eN4e1388dEqkuEIw8UDW4VbuTrSZ8zXsffA&s=10
+Звезда по имени Солнце,Кино,Рок,Грустное,Русский,Меланхоличный русский рок,https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTU7og2T1lFWyV0xg3qvJrwGyBdt-AOXVYalBjnTKa7hQ&s=10
+The Earth Is Not a Cold Dead Place,Explosions in the Sky,Рок,Грустное,Без слов,Эмоциональный инструментальный построк,https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRcYKK1HBj5icL_YTeBh82v9jZyNtAhwNgapAYcEFa9ww&s=10
+21,Adele,Поп,Грустное,Иностранный,Пронзительные песни о расставании,https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTN0k5uhTj565gY1HdQaWLlDwerDCEGUMhpE5Vimld7dA&s=10
+Зеркало души,Алла Пугачёва,Поп,Грустное,Русский,Лиричная советская эстрада,https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSrHUuWjJrj8QNQ-IH8aNmO8ePyVPngoPIfVAaFtuYjBA&s=10
+In My Time,Yanni,Поп,Грустное,Без слов,Меланхоличная инструментальная музыка,https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT_iLRAG2jj0dcdHLU1huSW3cSCOxdE-C4Qnvp_RUUusg&s=10
+La Vie en Rose,Edith Piaf,Классика,Грустное,Иностранный,Трогательные французские песни,https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ6pS74KXDKFvRBm-AQZ4MH-JId5Gzl1go-9ltISjnXbQ&s=10
+Белая черемуха,Анна Герман,Классика,Грустное,Русский,Нежный проникновенный вокал,https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQGTSOzbL3rIm5kjdMSGPprmCOQmwjfsMkdozJ3qPemvA&s=10
+Nocturnes,Frédéric Chopin,Классика,Грустное,Без слов,Меланхоличные фортепианные произведения,https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTDiYhhOpMRsFt_sl3tfWPdMP5RZwa3QifigirkmH3_0g&s=10
+good kid m A A d city,Kendrick Lamar,Рэп,Грустное,Иностранный,Драматичная история взросления,https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTi0elnCorypNHWtfVdbZHUXjHEFLc-2SS09U7rHA2jEA&s=10
+Баста 1,Баста,Рэп,Грустное,Русский,Меланхоличный жизненный рэп,https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQcee8YwfN7W_sEq_67N6ZyfpHNqJN41ZWtgHROqdg_Aw&s=10
+Modal Soul,Nujabes,Рэп,Грустное,Без слов,Мягкий атмосферный хип хоп,https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSR4cSRtkiyFnYIS7xGNQI43Yui7-OlH9BgEXmRbLqakw&s=10
+Rumours,Fleetwood Mac,Рок,Романтичное,Иностранный,Романтика и сложные отношения,https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRj2aKOTFSZY5I_Mupq5vtLJvm7NXsDFOONGK0-xHYIyQ&s=10
+Декаданс,Агата Кристи,Рок,Романтичное,Русский,Мрачная романтика русского рока,https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRjyJlMKO_8M4H1Gp9aouIlJZ7yyO0sQIEGgbN9BLEAFA&s=10
+Passion and Warfare,Steve Vai,Рок,Романтичное,Без слов,Эмоциональная виртуозная гитара,https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcShRdR-VsbavE0AMfjlEV-a0WW1I5D40UaA3SqpjWtzyg&s=10
+In the Wee Small Hours,Frank Sinatra,Поп,Романтичное,Иностранный,Классические песни о любви,https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQV43SpO9ETJJkSgsj8DukdiCwL0lO2Ud6g2xBPgy0uuQ&s=10
+Сэра,Валерий Меладзе,Поп,Романтичное,Русский,Романтичная эстрадная музыка,https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSGgPpd-t5lUix4S67k4N3PI5IlNCCH--mI6OFd0hiqtQ&s=10
+Romance,Richard Clayderman,Поп,Романтичное,Без слов,Нежные фортепианные мелодии,https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQrflftI2G6TX7JtsQJFxGW6ozDZocmFaLyX4DxukYf9g&s=10
+Romanza,Andrea Bocelli,Классика,Романтичное,Иностранный,Лирический оперный вокал,https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRR8Y2xv10wmy8wzYfnVQ6Hf-KWEj4Ao_WHXTHLSqqclw&s=10
+Арии из опер,Муслим Магомаев,Классика,Романтичное,Русский,Выразительные классические романсы,https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTE-vVwTQIsC7X3xjeiaTLvcE1fz_zVV-aDqTHJ7Q49sQ&s=10
+Swan Lake,Pyotr Ilyich Tchaikovsky,Классика,Романтичное,Без слов,Волшебная балетная музыка,https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSIwxFE08bEODI2HqKVU0GUFWOtli37rd2nR5DKF6b9qA&s=10
+Take Care,Drake,Рэп,Романтичное,Иностранный,Мелодичный рэп о любви,https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQw0Ft6p8lC11CkJd_Hiy5fSInUApKpyYCRltYSsIZPPg&s=10
+Баста 3,Баста,Рэп,Романтичное,Русский,Лиричные песни о чувствах,https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTtHn0NrVpmDrJYvcYpsE1n6HoeiS-gBlzohmbru7s_GA&s=10
+The Shining Instrumentals,J Dilla,Рэп,Романтичное,Без слов,Мелодичные инструментальные биты с элементами соула,https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTdUE9IvTy8Z7qnZZRttQRClHd_FFv2ESGG9UztWfFWLw&s=10
+Master of Puppets,Metallica,Рок,Напряжённое,Иностранный,Мощный напряжённый метал,https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQhbCnLkoZ5nr5vzNw9oCBhETLzLPaDrOY4kL8c6GacOg&s=10
+Штиль,Ария,Рок,Напряжённое,Русский,Драматичный тяжёлый рок,https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS496HeJ6FCYAcuHRgiIa_CDth3X96L5sa0HXE8bTL6E1UsLu44s8ThhSEf&s=10
+Lift Your Skinny Fists Like Antennas to Heaven,Godspeed You Black Emperor,Рок,Напряжённое,Без слов,Масштабный тревожный построк,https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRLiTnTxDnbffJIqcdddwZmvNyk9GPGlcSafFA8R_HQtg&s=10
+The Fame Monster,Lady Gaga,Поп,Напряжённое,Иностранный,Драматичный электронный поп,https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSTrqseKDE_7JDwKgVogxhK-fb4PAYbn8pyn1WTMv2OMg&s=10
+На струнах дождя,Григорий Лепс,Поп,Напряжённое,Русский,Эмоциональный вокал и драматизм,https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRQnF5ab9oOHevWR3E7E5a5mfDQHYL3SLtPJwOOkXn89g&s=10
+Equinoxe,Jean Michel Jarre,Поп,Напряжённое,Без слов,Атмосферная электронная музыка,https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ4M3fdjlExjPWEUIAXGiWqOugHcuAQPmH3v_3fLKiflg&s=10
+Requiem,Guiseppe Verdi,Классика,Напряжённое,Иностранный,Масштабная драматическая музыка,https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTckpYmpVdkJND2tfp828ijD1olpGUKutH4KZ8tL-fHGg
+Русские романсы,Дмитрий Хворостовский,Классика,Напряжённое,Русский,Мощный оперный вокал,https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRgQ0IytqEsOSAfk6ovwncn-71DDg3QHs4_ar4OL3iRyQ&s=10
+The Rite of Spring,Igor Stravinsky,Классика,Напряжённое,Без слов,Резкая ритмичная оркестровка,https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTe_nE_pzzqMekh9CWATbOu4UPyxroJVTx21vd8A6Dajw
+The Marshall Mathers LP,Eminem,Рэп,Напряжённое,Иностранный,Агрессивный психологический рэп,https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTVNTNJOKUBikRElBV1IGMQPwhyjwLPP8eC0WiFv5e0LA&s=10
+Что нам делать в Греции,Каста,Рэп,Напряжённое,Русский,Социальный напряжённый рэп,https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRolLEV2mhia35sFOyq5JAf2u97XysiSADtYDyyaXky_Q&s=10
+Endtroducing,DJ Shadow,Рэп,Напряжённое,Без слов,Мрачные экспериментальные биты,https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR_GiUAc5Tll_DI4bk0R_8QqgJBeLhHxnxkVubRsHsmTg&s=10
+The Dark Side of the Moon,Pink Floyd,Рок,Задумчивое,Иностранный,Философский психоделический рок,https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRgABKAIDS0mjB5szqNHntQ_MwdfrTqg9bqEPkzJthwtw&s=10
+Коллекционер оружия,Сплин,Рок,Задумчивое,Русский,Значимый альбом для русского рока,https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSxbogKYDc-qrEzJPZ8X_WszgPR2hKcJ36BoNP1IKwYgw&s=10
+Tubular Bells,Mike Oldfield,Рок,Задумчивое,Без слов,Многослойная инструментальная композиция,https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS2Z4LsMc-AWjcVlbIR4giMWGYH7jyUAhGlbj3THtVs0Q&s=10
+Hunky Dory,David Bowie,Поп,Задумчивое,Иностранный,Философская авторская поп музыка,https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSl741POACERyN2hC336o7dh5SRhYBbdXH71diwnqpO3A&s=10
+Босоногий мальчик,Леонид Агутин,Поп,Задумчивое,Русский,Мелодичная лирическая эстрада,https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTn26l8BBu08sItSTC1E7DOjpZndIjilhOnP2kxmJ3KiA&s=10
+Ambient 1 Music for Airports,Brian Eno,Поп,Задумчивое,Без слов,Спокойная атмосферная электроника,https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSXd8NVVvdfVqcxBepKNS1V8_JTI4E1JnQVHopfamE29g&s=10
+September of My Years,Frank Sinatra,Классика,Задумчивое,Иностранный,Размышления о прожитой жизни,https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTmdcIJNq8kxwjVFeZJrX6KMhkGpuP5qCbm_k1AGdkN6w&s=10
+Русские песни,Сергей Лемешев,Классика,Задумчивое,Русский,Традиционный лирический вокал,https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRnk6rc4j31qT4tnOfpa-HSKvVuQVGLKZxaqGI4s3KzGQ&s=10
+Goldberg Variations,Johann Sebastian Bach,Классика,Задумчивое,Без слов,Глубокая фортепианная музыка,https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRDfmxF8iQo26seRFWgx3cwJv7RPQdKWvOjXm__7OFwUw&s=10
+Illmatic,Nas,Рэп,Задумчивое,Иностранный,Философские уличные истории,https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQqGEfxEjlVt5X5aefEiMF-VsCYVOUdrnlTkSXnN13Tlg
+Жизнь и свобода,Многоточие,Рэп,Задумчивое,Русский,Размышления о жизни,https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQwlIMtkKgOV6_LP-7DWMTiOmfPNHHsObQQ2gTCyGtQDg&s=10
+Shades of Blue,Madlib,Рэп,Задумчивое,Без слов,Джазовые инструментальные биты,https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQo30E7ohH-AdiiJskeSWWbO3tzjiDkULf78M__0gTzIA&s=10
