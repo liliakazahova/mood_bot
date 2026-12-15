@@ -152,22 +152,33 @@ def show_recommendations(chat_id: int) -> None:
             reply_markup=make_keyboard(["Начать заново"]))
         return
 
-    text_result = "Рекомендованные произведения:\n\n"
+    bot.send_message(chat_id, "Рекомендованные произведения:")
     for number, item in enumerate(result, start=1):
-        text_result += (f"{number}. {item['title']}\n"
+        text_result = (
+            f"{number}. {item['title']}\n"
             f"Автор / исполнитель: {item['author']}\n"
             f"Жанр: {item['genre']}\n"
             f"Настроение: {item['mood']}\n"
             f"Характеристика: {item['feature']}\n"
-            f"Краткое описание: {item['description']}\n\n")
+            f"Краткое описание: {item['description']}")
+
+        cover_url = item.get("cover_url", "").strip()
+
+        if cover_url:
+            try:
+                bot.send_photo(chat_id, cover_url, caption=text_result)
+            except telebot.apihelper.ApiException as error:
+                print("Ошибка отправки изображения:", error)
+                bot.send_message(chat_id, text_result)
+        else:
+            bot.send_message(chat_id, text_result)
+
         session["shown"].append(item)
-        
+
     session["last_result"] = result
-    session["ratings"] = []
-    session["rating_index"] = 0
     session["feedback_completed"] = False
-    
-    bot.send_message(chat_id, text_result, reply_markup=make_keyboard(result_options))
+
+    bot.send_message(chat_id, "Что хотите сделать дальше?", reply_markup=make_keyboard(result_options))
 
 
 def after_result(message: types.Message) -> None:
