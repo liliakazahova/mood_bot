@@ -36,12 +36,12 @@ def start(message: types.Message) -> None:
     if chat_id in sessions:
         if sessions[chat_id]["stage"] == "blocked":
             bot.send_message( chat_id,
-                "Бот доступен только пользователям старше 16 лет.")
+                "Бот доступен только пользователям старше 16 лет ⛔️.")
             return
     sessions[chat_id] = {"stage": "age", "category": "", "mode": "", "question_index": 0, "answers": {}, "shown": [], "last_result": [],
 "ratings": [], "rating_index": 0, "feedback_completed": False}
     bot.send_message(chat_id, 
-        "Привет! Я помогу вам подобрать книгу, фильм или музыку под настроение.\n\n"
+        "Привет! 🤗 Я помогу вам подобрать книгу, фильм или музыку под настроение ✨.\n\n"
         "Бот предназначен для пользователей старше 16 лет.\nВам уже исполнилось 16 лет?",
         reply_markup=make_keyboard(["Да", "Нет"]))
 
@@ -53,29 +53,29 @@ def age(message: types.Message) -> Nonе:
     elif message.text == "Нет":
         sessions[chat_id]["stage"] = "blocked"
         bot.send_message(chat_id,
-            "Бот доступен только пользователям старше 16 лет.",
+            "Бот доступен только пользователям старше 16 лет ⛔️.",
             reply_markup=types.ReplyKeyboardRemove())
     else:
         bot.send_message(chat_id,
-            "Выберите, пожалуйста, «Да» или «Нет».")
+            "Выберите, пожалуйста, «Да» или «Нет» ⬇️.")
 
 
 def choose_category(chat_id: int) -> None:
     sessions[chat_id]["stage"] = "category"
-    bot.send_message(chat_id, "Выберите категорию", reply_markup=make_keyboard(["Книги", "Сериалы", "Музыка"]))
+    bot.send_message(chat_id, "Выберите категорию ⬇️", reply_markup=make_keyboard(["Книги", "Сериалы", "Музыка"]))
 
 
 def category(message: types.Message) -> None:
     chat_id = message.chat.id
     chosen_category = message.text
     if chosen_category not in questions:
-        bot.send_message(chat_id, "Выберете, пожалуйста, категорию только с помощью кнопок")
+        bot.send_message(chat_id, "Выберете, пожалуйста, категорию только с помощью кнопок ⬇️ ")
         return
     sessions[chat_id]["category"] = chosen_category
     
     sessions[chat_id]["stage"] = "mode"
     bot.send_message(chat_id,
-        "Как хотите провести подбор рекомендаций?",
+        "Как хотите провести подбор рекомендаций? 🪄",
         reply_markup=make_keyboard(["Случайная рекомендация","Персональная рекомендация\n(на основе короткого теста)"]))
 
 
@@ -92,7 +92,7 @@ def mode(message: types.Message) -> None:
         sessions[chat_id]["answers"] = {}
         ask_question(chat_id)
     else:
-        bot.send_message(chat_id,"Выберите, пожалуйста, один из двух режимов")
+        bot.send_message(chat_id,"Выберите, пожалуйста, один из двух режимов ⬇️")
 
 
 def ask_question(chat_id: int) -> None:
@@ -110,7 +110,7 @@ def answers(message: types.Message) -> None:
     index = session["question_index"]
     question = questions[category][index]
     if message.text not in question["options"]:
-        bot.send_message(chat_id, "Выберите, пожалуйста, один из предложенных вариантов.")
+        bot.send_message(chat_id, "Выберите, пожалуйста, один из предложенных вариантов ⬇️")
         return
     parameter = question["parameter"]
     session["answers"][parameter] = message.text
@@ -133,7 +133,7 @@ def show_recommendations(chat_id: int) -> None:
     except (OSError, ValueError) as error:
         print("Ошибка загрузки данных:", error)
         session["stage"] = "result"
-        bot.send_message(chat_id, "Не удалось загрузить базу произведений. Попробуйте позже.", reply_markup=make_keyboard(["Начать заново"]))
+        bot.send_message(chat_id, "Не удалось загрузить базу произведений 🫣. Попробуйте позже 💕.", reply_markup=make_keyboard(["Начать заново"]))
         return
 
     available_items = []
@@ -152,7 +152,7 @@ def show_recommendations(chat_id: int) -> None:
             reply_markup=make_keyboard(["Начать заново"]))
         return
 
-    bot.send_message(chat_id, "Рекомендованные произведения:")
+    bot.send_message(chat_id, "Рекомендованные произведения ✨:")
     for number, item in enumerate(result, start=1):
         text_result = (
             f"{number}. {item['title']}\n"
@@ -188,7 +188,7 @@ def after_result(message: types.Message) -> None:
     elif message.text == "Оценить рекомендации":
         start_feedback(chat_id)
     else:
-        bot.send_message(chat_id, "Выберите, пожалуйста, один из предложенных ответов.")
+        bot.send_message(chat_id, "Выберите, пожалуйста, один из предложенных ответов ⬇️")
 
 
 def start_feedback(chat_id: int) -> None:
@@ -224,7 +224,7 @@ def handle_rating(message: types.Message) -> None:
     elif message.text in ["1", "2", "3", "4", "5"]:
         rating = int(message.text)
     else:
-        bot.send_message(chat_id, "Выберите оценку от 1 до 5 или пропустите это произведение.")
+        bot.send_message(chat_id, "Выберите оценку от 1 до 5 или пропустите это произведение ⬇️")
         return
     session["ratings"].append(rating)
     session["rating_index"] += 1
@@ -232,7 +232,7 @@ def handle_rating(message: types.Message) -> None:
         ask_rating(chat_id)
     else:
         session["stage"] = "feedback comment"
-        bot.send_message(chat_id, "Можете оставить комменатрий по желанию. Не указывайте личные данные.", reply_markup=make_keyboard(["Пропустить"]))
+        bot.send_message(chat_id, "Можете оставить комменатрий по желанию ⬇️. Не указывайте личные данные❗️", reply_markup=make_keyboard(["Пропустить"]))
 
 
 def handle_comment(message: types.Message) -> None:
@@ -247,14 +247,14 @@ def handle_comment(message: types.Message) -> None:
             return
     if not any(session["ratings"]) and not comment:
         session["stage"] = "sending result"
-        bot.send_message(chat_id, "Вы пропустили все оценки и комментарий. Отзыв не сохранён.",
+        bot.send_message(chat_id, "Вы пропустили все оценки и комментарий. Отзыв не сохранён ✅.",
             reply_markup=make_keyboard(result_options))
         return
     try:
         save_feedback(session["category"], session["mode"], session["last_result"], session["ratings"], comment)
     except OSError as error:
         print("Ошибка сохранения отзыва:", error)
-        bot.send_message(chat_id, "Не удалось сохранить отзыв. Попробуйте ещё раз.")
+        bot.send_message(chat_id, "Не удалось сохранить отзыв 😢. Попробуйте ещё раз.")
         return
     session["feedback_completed"] = True
     session["stage"] = "sending result"
@@ -272,7 +272,7 @@ def handle_comment(message: types.Message) -> None:
         "Рекомендуем пересмотреть наличие произведения в базе.")
             except (OSError, ValueError, KeyError) as error:
                 print("Ошибка подсчёта негативных оценок:", error)
-    bot.send_message(chat_id, "Спасибо! Ваш отзыв отправлен на проверку.",
+    bot.send_message(chat_id, "Спасибо! 💕 Ваш отзыв отправлен на проверку ✅.",
         reply_markup=make_keyboard(result_options))
 
 
@@ -306,13 +306,13 @@ def handle_message(message: types.Message) -> None:
     elif stage == "feedback comment":
         handle_comment(message)
     elif stage == "blocked":
-        bot.send_message(chat_id, "Бот доступен только пользователям старше 16 лет")
+        bot.send_message(chat_id, "Бот доступен только пользователям старше 16 лет ⛔️")
 
 
 @bot.message_handler(content_types=["photo", "video", "audio", "voice", "sticker", "document", "animation","contact", "location", "video_note"])
 def handle_wrong_types(message: types.Message) -> None:
     chat_id = message.chat.id
-    bot.send_message(chat_id, "Используйте, пожалуйста, кнопки")
+    bot.send_message(chat_id, "Используйте, пожалуйста, кнопки ⬇️")
 
 
 
