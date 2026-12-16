@@ -46,7 +46,7 @@ def start(message: types.Message) -> None:
         reply_markup=make_keyboard(["Да", "Нет"]))
 
 
-def age(message: types.Message) -> Nonе:
+def age(message: types.Message) -> None:
     chat_id = message.chat.id
     if message.text == "Да":
         choose_category(chat_id)

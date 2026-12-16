@@ -8,7 +8,7 @@ def reading_data(chosen_category: str) -> list[dict[str, str]]:
     
 
 def random_recommendation(read_data: list[dict[str, str]]) -> list[dict[str, str]]:
-    return random.sample(read_data, 3)
+    return random.sample(read_data, min(3, len(read_data)))
 
 
 weights = {"mood": 3, "genre": 2, "feature": 1}
@@ -25,7 +25,7 @@ def calculate_score(item: dict[str, str], answers: dict[str, str]) -> int:
 def individual_recommendation(read_data: list[dict[str, str]], answers: dict[str, str]) -> list[dict[str, str]]:
 
     if all(answer == "Неважно" for answer in answers.values()):
-        return random_recommendation(read_data, 3)
+        return random_recommendation(read_data)
 
     scored_items = []
     for item in read_data:
